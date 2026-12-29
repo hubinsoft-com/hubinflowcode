@@ -1,0 +1,5 @@
+[env]
+# ts-rs가 프로토콜 TypeScript 타입을 데스크톱 앱 웹뷰 소스로 내보낸다
+TS_RS_EXPORT_DIR = { value = "apps/desktop/src/proto", relative = true }
+# 한국어 Windows(CP949)에서 MSVC가 UTF-8 소스의 주석 끝 글자와 줄바꿈을 한 글자로 읽어 다음 줄이 사라진다 (transcribe-cpp-sys 빌드 실패). cl.exe만 읽는 변수다
+CL = "/utf-8"

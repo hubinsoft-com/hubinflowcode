@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = ["crates/hfc-proto", "crates/hfc-net", "crates/hfc-daemon", "crates/hfc-client", "crates/hfc-tui", "crates/hfc", "apps/desktop/src-tauri"]
+# 데스크톱 앱은 사이드카(hfc) 빌드가 먼저 필요하므로 기본 빌드·테스트에서 뺀다 (`npm run tauri build`로 빌드)
+default-members = ["crates/hfc-proto", "crates/hfc-net", "crates/hfc-daemon", "crates/hfc-client", "crates/hfc-tui", "crates/hfc"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2024"
+license = "UNLICENSED"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4", features = ["derive"] }
+ts-rs = { version = "11", features = ["serde-json-impl"] }
+dirs = "6"
+tempfile = "3"
+hfc-proto = { path = "crates/hfc-proto" }
+hfc-net = { path = "crates/hfc-net" }
+hfc-daemon = { path = "crates/hfc-daemon" }
+hfc-client = { path = "crates/hfc-client" }
+hfc-tui = { path = "crates/hfc-tui" }

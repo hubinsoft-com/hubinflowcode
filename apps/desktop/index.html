@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HubInFlowCode</title>
+    <script>
+      // 모듈 로딩 중 오류도 앱 로그로 남긴다
+      window.__hfcLog = function (level, message) {
+        try { window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke('frontend_log', { level: level, message: String(message) }) } catch (_) {}
+      }
+      window.addEventListener('error', function (e) {
+        window.__hfcLog('error', (e.message || 'resource error') + ' @ ' + (e.filename || (e.target && (e.target.src || e.target.href)) || '') + ':' + (e.lineno || '') + '\n' + (e.error && e.error.stack || ''))
+      }, true)
+      window.__hfcLog('info', 'boot ' + location.href)
+      document.addEventListener('DOMContentLoaded', function () { window.__hfcLog('info', 'dom ready') })
+      window.addEventListener('unhandledrejection', function (e) {
+        // Monaco의 정상적인 요청 취소(Canceled)는 무시
+        if (e.reason && (e.reason.name === 'Canceled' || e.reason.message === 'Canceled')) return
+        window.__hfcLog('rejection', e.reason && e.reason.stack || e.reason)
+      })
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx" onerror="window.__hfcLog('error','main module failed to load')"></script>
+  </body>
+</html>

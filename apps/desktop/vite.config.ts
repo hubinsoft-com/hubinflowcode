@@ -1,0 +1,10 @@
+// Vite 설정: Tauri 개발 서버 포트 고정
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  clearScreen: false,
+  server: { port: 1420, strictPort: true, watch: { ignored: ['**/src-tauri/**'] } },
+  build: { target: 'safari15', chunkSizeWarningLimit: 4000 },
+})
